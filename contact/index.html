@@ -137,7 +137,7 @@
 
             <div class="contact-grid">
                 <!-- Form -->
-                <form class="contact-form" method="post" action="https://formspree.io/f/your-id">
+                <form class="contact-form" id="wa-contact-form">
                     <h2>שלחו פנייה מהירה</h2>
                     <label>שם מלא<input name="name" required></label>
                     <label>טלפון<input name="phone" type="tel" required></label>
@@ -213,6 +213,22 @@
         </div>
     </footer>
 
+    <script>
+        // Contact form: open WhatsApp with the form details prefilled
+        document.getElementById('wa-contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var f = e.target.elements;
+            var text = 'שלום מר גרר, אני צריך/ה שירות גרירה.\n'
+                + 'שם: ' + f.name.value.trim() + '\n'
+                + 'טלפון: ' + f.phone.value.trim() + '\n'
+                + 'מיקום: ' + f.location.value.trim() + '\n'
+                + 'סוג תקלה: ' + f.issue.value
+                + (f.message.value.trim() ? '\nהודעה: ' + f.message.value.trim() : '');
+            var url = 'https://wa.me/972552765546?text=' + encodeURIComponent(text);
+            var w = window.open(url, '_blank');
+            if (w) { w.opener = null; } else { window.location.href = url; }
+        });
+    </script>
     <script src="../assets/main.js" defer></script>
 </body>
 </html>
