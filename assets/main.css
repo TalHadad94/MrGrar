@@ -407,7 +407,8 @@
   margin: 0;
   text-align: right;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, max-content);
+  gap: 12px 48px;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--black);
@@ -427,6 +428,7 @@
   }
   .areas-list {
     text-align: center;
+    justify-content: center;
   }
 }
 
