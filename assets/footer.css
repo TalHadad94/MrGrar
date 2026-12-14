@@ -48,6 +48,8 @@
 
 .footer-column li {
   margin-bottom: 6px;
+  color: #000000;
+  font-size: 0.95rem;
 }
 
 .footer-column a {
